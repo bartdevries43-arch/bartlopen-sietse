@@ -25,7 +25,7 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Lekker lopen" />
-    <link rel="stylesheet" href="styles.css?v=12-schoenen-ct" />
+    <link rel="stylesheet" href="styles.css?v=12-schoenen-ct-ct2" />
   </head>
   <body>
     <div id="splash" class="splash" aria-hidden="true">
@@ -165,7 +165,35 @@
           <section class="info">
             <h3 class="phase-head reveal">Coach-advies</h3>
             <!-- coachtip:start -->
-            <details class="coachtip" id="coachtip">
+            <div class="coachtips">
+              <input type="radio" name="ct-tab" id="ct-t-rustig" checked />
+              <input type="radio" name="ct-tab" id="ct-t-schoenen" />
+              <div class="ct-tabs">
+                <label for="ct-t-rustig"><span aria-hidden="true">🐢</span>Rustig lopen</label>
+                <label for="ct-t-schoenen"><span aria-hidden="true">👟</span>Schoenen</label>
+              </div>
+            <details class="coachtip ct-p-rustig" id="coachtip-rustig" data-emoji="🐢">
+              <summary>
+              <div class="ct-top">
+                <span class="ct-chip">Coachtip</span>
+                <h4 class="ct-title">Rustig is écht rustig</h4>
+                <p class="ct-lead">De meeste lopers lopen hun rustige rondjes te hard. Juist langzamer maakt je sneller.</p>
+              </div>
+              <div class="ct-hero">
+                <div class="ct-stat"><b>80%</b><span>van je looptijd hoort rustig te voelen</span></div>
+                <div class="ct-rot" role="img" aria-label="Acht van de tien blokjes rustig, twee pittig">
+                  <div class="ct-pills ct-pills-10"><span class="ct-run ct-r"></span><span class="ct-run ct-r"></span><span class="ct-run ct-r"></span><span class="ct-run ct-r"></span><span class="ct-run ct-r"></span><span class="ct-run ct-r"></span><span class="ct-run ct-r"></span><span class="ct-run ct-r"></span><span class="ct-run ct-h"></span><span class="ct-run ct-h"></span></div>
+                  <small>8 rustig · 2 pittig</small>
+                </div>
+              </div>
+              <span class="ct-more"><span class="ct-open">Lees de tips</span><span class="ct-close">Minder tonen</span></span>
+              </summary>
+              <div class="ct-body">
+              <ul class="ct-tips"><li><span class="ct-ico">🗣️</span><p><b>De praattest</b>Kun je hele zinnen praten? Dan zit je goed. Komen er alleen nog losse woorden uit? Dan ga je te hard.</p></li><li><span class="ct-ico">🐢</span><p><b>Het voelt bijna te makkelijk</b>Dat klopt. Zo bouw je je conditie op zonder moe te worden, en houd je energie over voor je pittige trainingen.</p></li><li><span class="ct-ico">⚡</span><p><b>Ook pittig is vooral rustig</b>Inlopen, uitlopen en de pauzes tussen je blokken loop je rustig. Alleen de blokken zelf zijn hard.</p></li><li><span class="ct-ico">🌬️</span><p><b>Gevoel gaat voor tempo</b>Wind, warmte of een drukke dag? Loop dan gewoon langzamer bij hetzelfde gevoel. Dat is precies goed.</p></li></ul>
+              <p class="ct-bron">Recreatieve lopers die 10 weken zo trainden, gingen meer vooruit dan lopers die half om half trainden (5% tegenover 3,6% op de 10 km, Muñoz e.a., 2014).</p>
+              </div>
+            </details>
+            <details class="coachtip ct-p-schoenen" id="coachtip-schoenen" data-emoji="👟">
               <summary>
               <div class="ct-top">
                 <span class="ct-chip">Coachtip</span>
@@ -175,22 +203,18 @@
               <div class="ct-hero">
                 <div class="ct-stat"><b>39%</b><span>minder kans op een blessure bij lopers die afwisselden</span></div>
                 <div class="ct-rot" role="img" aria-label="Om en om lopen op paar A en paar B">
-                  <div class="ct-pills"><span class="ct-run ct-a">A</span><span class="ct-run ct-b">B</span><span class="ct-run ct-a">A</span><span class="ct-run ct-b">B</span><span class="ct-run ct-a">A</span><span class="ct-run ct-b">B</span></div>
+                  <div class="ct-pills "><span class="ct-run ct-a">A</span><span class="ct-run ct-b">B</span><span class="ct-run ct-a">A</span><span class="ct-run ct-b">B</span><span class="ct-run ct-a">A</span><span class="ct-run ct-b">B</span></div>
                   <small>om en om, elke training</small>
                 </div>
               </div>
               <span class="ct-more"><span class="ct-open">Lees de tips</span><span class="ct-close">Minder tonen</span></span>
               </summary>
               <div class="ct-body">
-              <ul class="ct-tips">
-                <li><span class="ct-ico">🔄</span><p><b>Waarom het werkt</b>Elk paar landt net iets anders. Zo krijgt niet steeds hetzelfde plekje in je benen de klap.</p></li>
-                <li><span class="ct-ico">💸</span><p><b>Het hoeft niet duur</b>Je tweede paar mag een ouder of ander model zijn. Juist een ander model geeft afwisseling.</p></li>
-                <li><span class="ct-ico">🛒</span><p><b>Slim kopen</b>Koop je nieuwe paar als het oude nog niet op is. Dan heb je vanzelf twee paar om af te wisselen.</p></li>
-                <li><span class="ct-ico">📏</span><p><b>Wanneer zijn ze op?</b>Rond 600 tot 800 km. Eerder als de zool hard en ingezakt voelt, of als je ineens pijntjes krijgt.</p></li>
-              </ul>
+              <ul class="ct-tips"><li><span class="ct-ico">🔄</span><p><b>Waarom het werkt</b>Elk paar landt net iets anders. Zo krijgt niet steeds hetzelfde plekje in je benen de klap.</p></li><li><span class="ct-ico">💸</span><p><b>Het hoeft niet duur</b>Je tweede paar mag een ouder of ander model zijn. Juist een ander model geeft afwisseling.</p></li><li><span class="ct-ico">🛒</span><p><b>Slim kopen</b>Koop je nieuwe paar als het oude nog niet op is. Dan heb je vanzelf twee paar om af te wisselen.</p></li><li><span class="ct-ico">📏</span><p><b>Wanneer zijn ze op?</b>Rond 600 tot 800 km. Eerder als de zool hard en ingezakt voelt, of als je ineens pijntjes krijgt.</p></li></ul>
               <p class="ct-bron">Onderzoek bij 264 recreatieve lopers, 22 weken lang (Malisoux, 2013). Geen garantie, wel een makkelijke winst.</p>
               </div>
             </details>
+            </div>
             <!-- coachtip:end -->
             <div class="info-grid" id="infoList"></div>
           </section>
