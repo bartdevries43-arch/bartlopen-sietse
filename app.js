@@ -241,6 +241,15 @@ const INFO = [
     "Mis je er een? Niet inhalen, gewoon verder met de volgende.",
     "Elke vierde week is een rustweek (week 4, 8 en 12). Dan word je sterker.",
   ]},
+  { icon: "👟", title: "Goede hardloopschoenen", items: [
+    "Dit is de belangrijkste aankoop als hardloper. Op gewone sportschoenen vangen je knieën, schenen en voeten elke stap zelf op.",
+    "Juist met jouw knie maakt het verschil: goede demping en steun nemen een flink deel van de klap weg.",
+    "Ga naar een echte hardloopwinkel en vraag om een loopanalyse. Ze kijken hoe je voet neerkomt en laten je een paar modellen proberen.",
+    "Reken op zo'n 100 tot 150 euro. Kies op gevoel, niet op kleur: hij moet meteen lekker zitten.",
+    "Neem ze een halve maat ruimer dan je gewone schoenen, met een duimbreedte ruimte voor je tenen.",
+    "Loop de eerste twee weken je kortere trainingen erop, daarna kun je ze overal voor gebruiken.",
+    "Na 600 tot 800 km is de demping op, ook als ze er nog goed uitzien.",
+  ]},
   { icon: "⏱️", title: "Lopen op tijd en gevoel", items: [
     "Je trainingen staan in minuten, niet in kilometers. Zo hoef je niet op je tempo te letten en loop je nooit te hard.",
     "De tempo's bij de zones zijn alleen een indicatie. Je gevoel is leidend.",
