@@ -25,7 +25,7 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Lekker lopen" />
-    <link rel="stylesheet" href="styles.css?v=12-schoenen-ct-ct2-ct3" />
+    <link rel="stylesheet" href="styles.css?v=12-schoenen-ct-ct2-ct3-ct4" />
   </head>
   <body>
     <div id="splash" class="splash" aria-hidden="true">
@@ -166,14 +166,37 @@
             <h3 class="phase-head reveal">Coach-advies</h3>
             <!-- coachtip:start -->
             <div class="coachtips">
-              <input type="radio" name="ct-tab" id="ct-t-kracht" checked />
+              <input type="radio" name="ct-tab" id="ct-t-slaap" checked />
+              <input type="radio" name="ct-tab" id="ct-t-kracht" />
               <input type="radio" name="ct-tab" id="ct-t-rustig" />
               <input type="radio" name="ct-tab" id="ct-t-schoenen" />
               <div class="ct-tabs">
+                <label for="ct-t-slaap"><span aria-hidden="true">😴</span>Slaap</label>
                 <label for="ct-t-kracht"><span aria-hidden="true">💪</span>Kracht</label>
                 <label for="ct-t-rustig"><span aria-hidden="true">🐢</span>Rustig</label>
                 <label for="ct-t-schoenen"><span aria-hidden="true">👟</span>Schoenen</label>
               </div>
+            <details class="coachtip ct-p-slaap" id="coachtip-slaap" data-emoji="😴">
+              <summary>
+              <div class="ct-top">
+                <span class="ct-chip">Coachtip</span>
+                <h4 class="ct-title">Slaap is ook training</h4>
+                <p class="ct-lead">Je wordt sterker tussen je trainingen, niet tijdens. En dat gebeurt vooral 's nachts.</p>
+              </div>
+              <div class="ct-hero">
+                <div class="ct-stat"><b>1,8×</b><span>zoveel kans op een blessure bij lopers die slecht slapen</span></div>
+                <div class="ct-rot" role="img" aria-label="Acht blokjes voor acht uur slaap">
+                  <div class="ct-pills ct-pills-uur"><span class="ct-run ct-uur"></span><span class="ct-run ct-uur"></span><span class="ct-run ct-uur"></span><span class="ct-run ct-uur"></span><span class="ct-run ct-uur"></span><span class="ct-run ct-uur"></span><span class="ct-run ct-uur"></span><span class="ct-run ct-uur"></span></div>
+                  <small>streef naar 7 tot 9 uur</small>
+                </div>
+              </div>
+              <span class="ct-more"><span class="ct-open">Lees de tips</span><span class="ct-close">Minder tonen</span></span>
+              </summary>
+              <div class="ct-body">
+              <ul class="ct-tips"><li><span class="ct-ico">🛠️</span><p><b>Waarom het werkt</b>Tijdens je slaap herstellen je spieren en word je sterker van je training. Slaap je slecht, dan blijft dat werk liggen.</p></li><li><span class="ct-ico">⏰</span><p><b>Vaste tijden</b>Ga elke dag rond dezelfde tijd naar bed en sta rond dezelfde tijd op, ook in het weekend.</p></li><li><span class="ct-ico">📱</span><p><b>Rustig afsluiten</b>Leg je telefoon een half uur voor het slapen weg. Een koele, donkere kamer helpt ook.</p></li><li><span class="ct-ico">🔋</span><p><b>Slecht geslapen?</b>Maak je training dan korter of rustiger. Een pittige training na een slechte nacht levert weinig op.</p></li></ul>
+              <p class="ct-bron">Onderzoek bij 425 recreatieve lopers: wie slecht sliep, had 1,8 keer zoveel kans op een blessure (TU Eindhoven, 2025). Het gaat om een verband, niet om een harde oorzaak.</p>
+              </div>
+            </details>
             <details class="coachtip ct-p-kracht" id="coachtip-kracht" data-emoji="💪">
               <summary>
               <div class="ct-top">

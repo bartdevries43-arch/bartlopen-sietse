@@ -852,22 +852,29 @@ body {
   border: 1px solid color-mix(in srgb, var(--pastel-blue) 22%, transparent);
   -webkit-tap-highlight-color: transparent; transition: background 0.2s, color 0.2s;
 }
-.ct-tabs label span { margin-right: 7px; }
+.ct-tabs label { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 4px 6px; border-radius: 14px; font-size: 0.76rem; }
+.ct-tabs label span { font-size: 1.15rem; line-height: 1.1; }
+#ct-t-slaap:checked ~ .ct-tabs label[for="ct-t-slaap"],
 #ct-t-kracht:checked ~ .ct-tabs label[for="ct-t-kracht"],
 #ct-t-rustig:checked ~ .ct-tabs label[for="ct-t-rustig"],
 #ct-t-schoenen:checked ~ .ct-tabs label[for="ct-t-schoenen"] {
   color: #1a1020; border-color: transparent;
   background: linear-gradient(120deg, var(--pastel-pink), var(--pastel-purple));
 }
+#ct-t-slaap:focus-visible ~ .ct-tabs label[for="ct-t-slaap"],
 #ct-t-kracht:focus-visible ~ .ct-tabs label[for="ct-t-kracht"],
 #ct-t-rustig:focus-visible ~ .ct-tabs label[for="ct-t-rustig"],
 #ct-t-schoenen:focus-visible ~ .ct-tabs label[for="ct-t-schoenen"] { outline: 2px solid var(--pastel-blue); outline-offset: 2px; }
+#ct-t-slaap:checked ~ .coachtip:not(.ct-p-slaap),
 #ct-t-kracht:checked ~ .coachtip:not(.ct-p-kracht),
 #ct-t-rustig:checked ~ .coachtip:not(.ct-p-rustig),
 #ct-t-schoenen:checked ~ .coachtip:not(.ct-p-schoenen) { display: none; }
 .ct-pills-ex { grid-template-columns: repeat(2, 58px); }
 .ct-ex { font-size: 0.7rem; font-weight: 800; background: linear-gradient(140deg, var(--pastel-purple), color-mix(in srgb, var(--pastel-purple) 65%, #fff)); }
 .ct-pills-ex .ct-ex:nth-child(2), .ct-pills-ex .ct-ex:nth-child(3) { background: linear-gradient(140deg, var(--pastel-blue), color-mix(in srgb, var(--pastel-blue) 65%, #fff)); }
+.ct-pills-uur { grid-template-columns: repeat(4, 24px); gap: 5px; }
+.ct-pills-uur .ct-run { height: 24px; border-radius: 8px; }
+.ct-uur { background: linear-gradient(140deg, var(--pastel-purple), color-mix(in srgb, var(--pastel-purple) 60%, var(--pastel-blue))); }
 .ct-pills-10 { grid-template-columns: repeat(5, 22px); gap: 5px; }
 .ct-pills-10 .ct-run { height: 22px; border-radius: 7px; }
 .ct-r { background: linear-gradient(140deg, var(--pastel-blue), color-mix(in srgb, var(--pastel-blue) 70%, #fff)); }
