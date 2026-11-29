@@ -1,13 +1,13 @@
 {
-  "name": "Op naar 1:45 · bartlopen Run Coach",
-  "short_name": "Op naar 1:45",
-  "description": "Persoonlijk halve-marathonschema (richting 1:45) met coaching van @bartlopen, stats en badges.",
+  "name": "Lekker lopen (Sietse) · bartlopen Run Coach",
+  "short_name": "Lekker lopen",
+  "description": "Het persoonlijke schema van Sietse: twee keer per week lekker lopen, met coaching van @bartlopen.",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b0a0d",
-  "theme_color": "#0b0a0d",
+  "background_color": "#173041",
+  "theme_color": "#173041",
   "icons": [
     {
       "src": "icon-192.png",

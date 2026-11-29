@@ -1,17 +1,18 @@
 /* Eenvoudige offline-cache voor Run Coach. Verhoog CACHE bij elke update. */
-const CACHE = "runcoach-sietse-v4-minutencheck-b2-p2-u2-m2-bugfix-schuifmelding-opslag-aftel-koppen-rec-gew-smal-datum-wk-kop-tr";
+const CACHE = "runcoach-sietse-v10-lekker";
 const ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=6-c2-c3-b2-p2-u2-m2-bugfix-schuifmelding-opslag-aftel-koppen-rec-gew-smal-datum-wk-kop-tr",
-  "./app.js?v=6-c2-c3-b2-p2-u2-m2-bugfix-schuifmelding-opslag-aftel-koppen-rec-gew-smal-datum-wk-kop-tr",
+  "./styles.css?v=10-lekker",
+  "./app.js?v=10-lekker",
   "./coach.jpg",
   "./coach-logo.png",
-  "./bartlopen-runcoach.png",
   "./icon-192.png",
   "./icon-512.png",
   "./apple-touch-icon.png",
+  "./bartlopen-runcoach.png",
   "./manifest.json",
+  "./golven.svg",
 ];
 
 self.addEventListener("install", (e) => {
@@ -28,13 +29,33 @@ self.addEventListener("activate", (e) => {
 
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
+  const url = new URL(e.request.url);
+  const isPagina = e.request.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith(".html");
+  const isCode = /\.(?:js|css|json|webmanifest)$/.test(url.pathname);
+
+  /* Pagina en code: eerst het netwerk, zodat een telefoon nooit op een oude
+     versie van de app blijft hangen. Offline valt hij terug op de cache. */
+  if (isPagina || isCode) {
+    e.respondWith(
+      fetch(e.request)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
+          return res;
+        })
+        .catch(() => caches.match(e.request).then((hit) => hit || caches.match("./index.html")))
+    );
+    return;
+  }
+
+  /* Plaatjes en overige bestanden: uit de cache, dat is sneller en scheelt data. */
   e.respondWith(
     caches.match(e.request).then((hit) =>
       hit || fetch(e.request).then((res) => {
         const copy = res.clone();
         caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
         return res;
-      }).catch(() => caches.match("./index.html"))
+      })
     )
   );
 });
