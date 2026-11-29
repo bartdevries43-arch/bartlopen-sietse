@@ -42,10 +42,10 @@ const COACH_INITIAL = (CONFIG.coachName.replace(/^coach\s+/i, "")[0] || "C").toU
 
 /* Tijd en gevoel zijn leidend, de tempo's zijn alleen een indicatie. */
 const ZONES = [
-  { key: "duur",     name: "Rustig",          pace: "± 6:15–6:50/km", info: "RPE 3-4 · praten gaat makkelijk" },
-  { key: "lang",     name: "Lange duurloop",  pace: "± 6:20–6:50/km", info: "RPE 3-4 · tijd op je benen" },
-  { key: "tempo",    name: "Steady",          pace: "± 5:40–6:00/km", info: "RPE 5-6 · lekker doorlopen, korte zinnen" },
-  { key: "interval", name: "Vlot",            pace: "± 5:00–5:20/km", info: "RPE 7 · snel maar soepel, nooit sprinten" },
+  { key: "duur",     name: "Rustig",          pace: "± 5:45–6:15/km", info: "RPE 3-4 · praten gaat makkelijk" },
+  { key: "lang",     name: "Lange duurloop",  pace: "± 5:50–6:20/km", info: "RPE 3-4 · tijd op je benen" },
+  { key: "tempo",    name: "Steady",          pace: "± 5:10–5:30/km", info: "RPE 5-6 · lekker doorlopen, korte zinnen" },
+  { key: "interval", name: "Vlot",            pace: "± 4:40–4:55/km", info: "RPE 7 · snel maar soepel, nooit sprinten" },
 ];
 const zoneByKey = Object.fromEntries(ZONES.map((z) => [z.key, z]));
 
@@ -102,126 +102,126 @@ const d1 = (o) => ({ day: "d1", dayLabel: "Training 1 · kort en pittig", kind: 
 const d2 = (o) => ({ day: "d2", dayLabel: "Training 2 · lekker lang",    kind: KIND_BY_ZONE[o.zone], ...o });
 
 const PLAN = [
-  /* ---------- Fase 1 · Weer erin ---------- */
-  { week: 1, dates: "30 nov–6 dec", phase: "Fase 1 · Weer erin", note: "We beginnen rustig. Tempo maakt deze weken niet uit, regelmaat wel.", sessions: [
-    d1({ zone: "duur", min: 30, title: "Weer beginnen: 30 min rustig", goal: "Lekker lopen, verder niets", why: "Na een tijdje minder lopen is de valkuil te snel starten. Vandaag doe je het andersom: zo rustig dat het bijna te makkelijk voelt. Je knie en pezen moeten weer even wennen.", blocks: [
-      "30 min rustig, RPE 3-4",
-      "De eerste 5 minuten mogen echt sloom",
-      "Even wandelen? Prima, daarna gewoon weer door",
+  /* ---------- Fase 1 · Lekker erin ---------- */
+  { week: 1, dates: "30 nov–6 dec", phase: "Fase 1 · Lekker erin", note: "Je loopt al makkelijk 8 km, dus we beginnen daar. Rustig is wel echt rustig: zo bouw je zonder gedoe verder.", sessions: [
+    d1({ zone: "duur", min: 40, title: "40 min met versnellingen", goal: "Lekker beginnen", why: "Een rustige start van je nieuwe blok. De versnellingen op het eind maken je benen alvast wakker voor de pittigere trainingen die komen.", blocks: [
+      "35 min rustig, RPE 3-4",
+      "Daarna 4× 20 sec soepel versnellen, met 1 min rustig joggen ertussen",
+      "Soepel betekent: snel, maar ontspannen. Nooit sprinten",
     ] }),
-    d2({ zone: "lang", min: 40, title: "40 min rustig", goal: "Je eerste langere loop", blocks: [
-      "40 min rustig, RPE 3-4",
+    d2({ zone: "lang", min: 50, title: "50 min rustig", goal: "Je vertrouwde 8 km, nu op tijd", blocks: [
+      "50 min rustig, RPE 3-4",
       "Kun je nog praten? Dan zit je goed",
       "Vlak parcours, dat is fijn voor je knie",
     ] }),
   ]},
-  { week: 2, dates: "7–13 dec", phase: "Fase 1 · Weer erin", note: "Een paar korte versnellingen om je benen wakker te maken.", sessions: [
-    d1({ zone: "duur", min: 30, title: "30 min met versnellingen", goal: "Je benen wakker maken", blocks: [
-      "25 min rustig",
-      "Daarna 4× 20 sec soepel versnellen, met 1 min wandelen ertussen",
-      "Soepel betekent: snel, maar ontspannen. Nooit sprinten",
-    ] }),
-    d2({ zone: "lang", min: 45, title: "45 min rustig", goal: "Iets langer, net zo rustig", blocks: ["45 min rustig, RPE 3-4", "Tweede helft niet sneller dan de eerste"] }),
-  ]},
-  { week: 3, dates: "14–20 dec", phase: "Fase 1 · Weer erin", note: "Voor het eerst een paar vlotte minuten. Kort en fris.", sessions: [
-    d1({ zone: "interval", min: 35, title: "6× 1 minuut vlot", goal: "Even voelen hoe snel voelt", blocks: [
-      "12 min rustig inlopen",
+  { week: 2, dates: "7–13 dec", phase: "Fase 1 · Lekker erin", note: "Eerste vlotte blokjes en een lange loop van 55 minuten.", sessions: [
+    d1({ zone: "interval", min: 40, title: "6× 1 minuut vlot", goal: "Snelheid wakker maken", blocks: [
+      "15 min rustig inlopen",
       "6× 1 min vlot (RPE 7), met 1 min rustig joggen ertussen",
-      "Rustig uitlopen tot 35 min",
+      "Rustig uitlopen tot 40 min",
     ] }),
-    d2({ zone: "lang", min: 50, title: "50 min rustig", goal: "Langer lopen wordt weer gewoon", blocks: ["50 min rustig, RPE 3-4", "Neem wat te drinken mee als je dat fijn vindt"] }),
+    d2({ zone: "lang", min: 55, title: "55 min rustig", goal: "Iets langer, net zo rustig", blocks: ["55 min rustig, RPE 3-4", "Tweede helft niet sneller dan de eerste"] }),
   ]},
-  { week: 4, dates: "21–27 dec", phase: "Fase 1 · Weer erin", recovery: true, note: "Kerstweek en rustweek tegelijk. Lekker lopen, niks moet. Je wordt sterker als je lijf kan herstellen.", sessions: [
-    d1({ zone: "duur", min: 30, title: "Kerstloopje: 30 min", goal: "Ontspannen de feestdagen in", blocks: ["30 min rustig", "Gewoon genieten, geen horloge nodig"] }),
-    d2({ zone: "lang", min: 40, title: "40 min rustig", goal: "Rustweek", blocks: ["40 min rustig, RPE 3", "Na de kerstdagen voelt dit extra lekker"] }),
-  ]},
-
-  /* ---------- Fase 2 · Sterker worden ---------- */
-  { week: 5, dates: "28 dec–3 jan", phase: "Fase 2 · Sterker worden", note: "Nieuw jaar, nieuwe stap: je eerste opbouwloop. Eerst rustig, dan pas doorpakken.", sessions: [
-    d1({ zone: "tempo", min: 35, title: "Opbouwloop: 10 min steady", goal: "Rustig starten, steady eindigen", blocks: [
-      "20 min rustig",
+  { week: 3, dates: "14–20 dec", phase: "Fase 1 · Lekker erin", note: "Je eerste steady blok en een vol uur in het weekend.", sessions: [
+    d1({ zone: "tempo", min: 40, title: "Opbouwloop: 10 min steady", goal: "Rustig starten, steady eindigen", blocks: [
+      "25 min rustig",
       "10 min steady (RPE 5-6): lekker doorlopen",
       "5 min rustig uitlopen",
     ] }),
-    d2({ zone: "lang", min: 55, title: "Nieuwjaarsloop: 55 min", goal: "Het jaar goed beginnen", blocks: ["55 min rustig, RPE 3-4", "Rustig is echt rustig, ook als je benen fris zijn"] }),
+    d2({ zone: "lang", min: 60, title: "Een uur rustig", goal: "Een vol uur op je benen", blocks: ["60 min rustig, RPE 3-4", "Neem wat te drinken mee als je dat fijn vindt"] }),
   ]},
-  { week: 6, dates: "4–10 jan", phase: "Fase 2 · Sterker worden", note: "Je eerste uur aan één stuk. Dat is een mooie mijlpaal.", sessions: [
-    d1({ zone: "interval", min: 40, title: "5× 2 minuten vlot", goal: "Iets langere blokjes", blocks: [
-      "12 min rustig inlopen",
+  { week: 4, dates: "21–27 dec", phase: "Fase 1 · Lekker erin", recovery: true, note: "Kerstweek en rustweek tegelijk. Lekker lopen, niks moet. Je wordt sterker als je lijf kan herstellen.", sessions: [
+    d1({ zone: "duur", min: 35, title: "Kerstloopje: 35 min", goal: "Ontspannen de feestdagen in", blocks: ["35 min rustig", "Gewoon genieten, geen horloge nodig"] }),
+    d2({ zone: "lang", min: 50, title: "50 min rustig", goal: "Rustweek", blocks: ["50 min rustig, RPE 3", "Na de kerstdagen voelt dit extra lekker"] }),
+  ]},
+
+  /* ---------- Fase 2 · Sterker worden ---------- */
+  { week: 5, dates: "28 dec–3 jan", phase: "Fase 2 · Sterker worden", note: "Nieuw jaar, nieuwe stap: iets langere vlotte blokken.", sessions: [
+    d1({ zone: "interval", min: 45, title: "5× 2 minuten vlot", goal: "Vlot langer volhouden", blocks: [
+      "15 min rustig inlopen",
       "5× 2 min vlot (RPE 7), met 1,5 min rustig joggen ertussen",
-      "Rustig uitlopen tot 40 min",
+      "Rustig uitlopen tot 45 min",
     ] }),
-    d2({ zone: "lang", min: 60, title: "🎉 Een uur aan één stuk", goal: "Je eerste uur", blocks: ["60 min rustig, RPE 3-4", "Drinken mee", "Rustig starten, dan is het uur zo om"] }),
+    d2({ zone: "lang", min: 60, title: "Nieuwjaarsloop: een uur", goal: "Het jaar goed beginnen", blocks: ["60 min rustig, RPE 3-4", "Rustig is echt rustig, ook als je benen fris zijn"] }),
   ]},
-  { week: 7, dates: "11–17 jan", phase: "Fase 2 · Sterker worden", note: "Korte heuveltjes: krachttraining op je loopschoenen. Omhoog is goed voor je knie, omlaag rustig wandelen.", sessions: [
-    d1({ zone: "interval", min: 40, title: "8× 45 sec heuvel op", goal: "Sterke benen, sterke knie", why: "Heuvel op lopen maakt je benen sterker zonder de klappen van snel lopen op de vlakte. Omlaag wandel je rustig, dan heeft je knie er geen last van. Geen heuvel in de buurt? Een brug of viaduct werkt ook.", blocks: [
-      "15 min rustig inlopen naar een heuvel of brug",
-      "8× 45 sec stevig omhoog (RPE 7), omlaag rustig wandelen",
-      "Korte pasjes, armen mee",
-      "Rustig uitlopen tot 40 min",
+  { week: 6, dates: "4–10 jan", phase: "Fase 2 · Sterker worden", note: "Twee steady blokken door de week, in het weekend 65 minuten.", sessions: [
+    d1({ zone: "tempo", min: 45, title: "2× 10 min steady", goal: "Steady in twee stukken", blocks: [
+      "15 min rustig inlopen",
+      "2× 10 min steady (RPE 5-6), met 3 min rustig ertussen",
+      "Rustig uitlopen tot 45 min",
     ] }),
-    d2({ zone: "lang", min: 65, title: "65 min rustig", goal: "Net iets langer", blocks: ["65 min rustig, RPE 3-4", "Drinken mee"] }),
+    d2({ zone: "lang", min: 65, title: "65 min rustig", goal: "Ruim een uur", blocks: ["65 min rustig, RPE 3-4", "Drinken mee"] }),
+  ]},
+  { week: 7, dates: "11–17 jan", phase: "Fase 2 · Sterker worden", note: "Heuveltjes: krachttraining op je loopschoenen. Omhoog is goed voor je knie, omlaag rustig.", sessions: [
+    d1({ zone: "interval", min: 45, title: "8× 45 sec heuvel op", goal: "Sterke benen, sterke knie", why: "Heuvel op lopen maakt je benen sterker zonder de klappen van snel lopen op de vlakte. Omlaag jog of wandel je rustig, dan heeft je knie er geen last van. Geen heuvel in de buurt? Een brug of viaduct werkt ook.", blocks: [
+      "15 min rustig inlopen naar een heuvel of brug",
+      "8× 45 sec stevig omhoog (RPE 7), omlaag rustig joggen of wandelen",
+      "Korte pasjes, armen mee",
+      "Rustig uitlopen tot 45 min",
+    ] }),
+    d2({ zone: "lang", min: 70, title: "70 min rustig", goal: "Net iets langer", blocks: ["70 min rustig, RPE 3-4", "Drinken mee", "Na een uur iets kleins eten mag"] }),
   ]},
   { week: 8, dates: "18–24 jan", phase: "Fase 2 · Sterker worden", recovery: true, tuneup: true, tuneupTag: "Test", raceLabel: "⏱️ Testmoment", raceSub: "20 minuten test · kijk waar je staat", note: "Rustweek met een testje. Geen race, gewoon kijken waar je staat. In week 16 doe je hem nog een keer.", sessions: [
-    d1({ zone: "lang", min: 45, title: "45 min rustig", goal: "Rustweek", blocks: ["45 min rustig, RPE 3", "Fris blijven voor je testje"] }),
-    d2({ zone: "tempo", kind: "Testloop", min: 35, title: "Testje: 20 minuten", goal: "Hoe ver kom je in 20 minuten?", countdown: "testje van 20 minuten", why: "Een eerlijke meting, geen wedstrijd. Je loopt 20 minuten zo ver als je kunt, op een tempo dat je vol kunt houden. Noteer hoeveel kilometer het werd. In week 16 doe je precies hetzelfde, en dan zie je zwart op wit hoeveel fitter je bent geworden.", blocks: [
-      "10 min rustig inlopen met 3 korte versnellingen",
+    d1({ zone: "lang", min: 50, title: "50 min rustig", goal: "Rustweek", blocks: ["50 min rustig, RPE 3", "Fris blijven voor je testje"] }),
+    d2({ zone: "tempo", kind: "Testloop", min: 40, title: "Testje: 20 minuten", goal: "Hoe ver kom je in 20 minuten?", countdown: "testje van 20 minuten", why: "Een eerlijke meting, geen wedstrijd. Je loopt 20 minuten zo ver als je kunt, op een tempo dat je vol kunt houden. Noteer hoeveel kilometer het werd. In week 16 doe je precies hetzelfde, en dan zie je zwart op wit hoeveel fitter je bent geworden.", blocks: [
+      "12 min rustig inlopen met 3 korte versnellingen",
       "20 min zo ver als je kunt, gelijkmatig (RPE 7-8)",
       "Kies een vlak rondje, dan kun je het in week 16 eerlijk vergelijken",
-      "5 min rustig uitlopen",
+      "8 min rustig uitlopen",
       "Vul bij afstand de kilometers van de 20 minuten in",
     ] }),
   ]},
 
   /* ---------- Fase 3 · Meer variatie ---------- */
   { week: 9, dates: "25–31 jan", phase: "Fase 3 · Meer variatie", note: "Het steady stuk wordt langer. Je merkt dat je meer aankunt.", sessions: [
-    d1({ zone: "tempo", min: 40, title: "Opbouwloop: 15 min steady", goal: "Langer doorpakken", blocks: ["20 min rustig", "15 min steady (RPE 5-6)", "5 min rustig uitlopen"] }),
-    d2({ zone: "lang", min: 65, title: "65 min rustig", goal: "Lekker lang", blocks: ["65 min rustig, RPE 3-4", "Drinken mee"] }),
+    d1({ zone: "tempo", min: 45, title: "Opbouwloop: 15 min steady", goal: "Langer doorpakken", blocks: ["25 min rustig", "15 min steady (RPE 5-6)", "5 min rustig uitlopen"] }),
+    d2({ zone: "lang", min: 70, title: "70 min rustig", goal: "Lekker lang", blocks: ["70 min rustig, RPE 3-4", "Drinken mee"] }),
   ]},
-  { week: 10, dates: "1–7 feb", phase: "Fase 3 · Meer variatie", note: "Langere vlotte blokken en een lange loop van 70 minuten.", sessions: [
-    d1({ zone: "interval", min: 40, title: "4× 3 minuten vlot", goal: "Vlot langer volhouden", blocks: [
-      "12 min rustig inlopen",
+  { week: 10, dates: "1–7 feb", phase: "Fase 3 · Meer variatie", note: "Langere vlotte blokken en een lange loop van 75 minuten.", sessions: [
+    d1({ zone: "interval", min: 50, title: "4× 3 minuten vlot", goal: "Vlot en sterk", blocks: [
+      "15 min rustig inlopen",
       "4× 3 min vlot (RPE 7), met 2 min rustig joggen ertussen",
-      "Rustig uitlopen tot 40 min",
+      "Rustig uitlopen tot 50 min",
     ] }),
-    d2({ zone: "lang", min: 70, title: "70 min rustig", goal: "Ruim een uur", blocks: ["70 min rustig, RPE 3-4", "Drinken mee", "Na een uur iets kleins eten mag"] }),
+    d2({ zone: "lang", min: 75, title: "75 min rustig", goal: "Vijf kwartier", blocks: ["75 min rustig, RPE 3-4", "Drinken mee", "Na een uur iets kleins eten"] }),
   ]},
-  { week: 11, dates: "8–14 feb", phase: "Fase 3 · Meer variatie", note: "Twee steady blokken door de week, in het weekend 75 minuten.", sessions: [
-    d1({ zone: "tempo", min: 40, title: "2× 10 min steady", goal: "Steady in twee stukken", blocks: ["10 min rustig inlopen", "2× 10 min steady (RPE 5-6), met 3 min rustig ertussen", "Rustig uitlopen tot 40 min"] }),
-    d2({ zone: "lang", min: 75, title: "75 min rustig", goal: "Weer een stap langer", blocks: ["75 min rustig, RPE 3-4", "Drinken mee", "Rustig blijven, ook als het lekker gaat"] }),
+  { week: 11, dates: "8–14 feb", phase: "Fase 3 · Meer variatie", note: "Twee langere steady blokken, in het weekend 80 minuten.", sessions: [
+    d1({ zone: "tempo", min: 50, title: "2× 12 min steady", goal: "Steady in twee stukken", blocks: ["15 min rustig inlopen", "2× 12 min steady (RPE 5-6), met 3 min rustig ertussen", "Rustig uitlopen tot 50 min"] }),
+    d2({ zone: "lang", min: 80, title: "80 min rustig", goal: "Weer een stap langer", blocks: ["80 min rustig, RPE 3-4", "Drinken mee, na een uur iets kleins eten", "Rustig blijven, ook als het lekker gaat"] }),
   ]},
   { week: 12, dates: "15–21 feb", phase: "Fase 3 · Meer variatie", recovery: true, note: "Rustweek. Minder lopen, net zo veel winst. Je lijf zet het werk van de afgelopen weken nu om in conditie.", sessions: [
-    d1({ zone: "duur", min: 30, title: "30 min met versnellingen", goal: "Fris blijven", blocks: ["25 min rustig", "4× 20 sec soepel versnellen, met 1 min wandelen ertussen"] }),
-    d2({ zone: "lang", min: 50, title: "50 min rustig", goal: "Rustweek", blocks: ["50 min rustig, RPE 3"] }),
+    d1({ zone: "duur", min: 40, title: "40 min met versnellingen", goal: "Fris blijven", blocks: ["35 min rustig", "4× 20 sec soepel versnellen, met 1 min rustig ertussen"] }),
+    d2({ zone: "lang", min: 60, title: "Een uur rustig", goal: "Rustweek", blocks: ["60 min rustig, RPE 3"] }),
   ]},
 
   /* ---------- Fase 4 · Fit en klaar voor meer ---------- */
-  { week: 13, dates: "22–28 feb", phase: "Fase 4 · Fit en klaar voor meer", note: "Je langste loop van het blok: 80 minuten. Door de week een piramide.", sessions: [
-    d1({ zone: "interval", min: 40, title: "Piramide: 1-2-3-2-1 vlot", goal: "Op en af de trap", blocks: [
+  { week: 13, dates: "22–28 feb", phase: "Fase 4 · Fit en klaar voor meer", note: "Je langste loop van het blok: 85 minuten. Door de week een piramide.", sessions: [
+    d1({ zone: "interval", min: 45, title: "Piramide: 1-2-3-2-1 vlot", goal: "Op en af de trap", blocks: [
       "12 min rustig inlopen",
       "1, 2, 3, 2 en 1 min vlot (RPE 7), met steeds 1,5 min rustig ertussen",
-      "Rustig uitlopen tot 40 min",
+      "Rustig uitlopen tot 45 min",
     ] }),
-    d2({ zone: "lang", min: 80, title: "🌟 Je langste loop: 80 min", goal: "De piek van je blok", blocks: ["80 min rustig, RPE 3-4", "Drinken mee, na een uur iets kleins eten", "Rustig starten: dit gaat over volhouden, niet over snelheid"] }),
+    d2({ zone: "lang", min: 85, title: "🌟 Je langste loop: 85 min", goal: "De piek van je blok", blocks: ["85 min rustig, RPE 3-4", "Drinken mee, na een uur iets kleins eten", "Rustig starten: dit gaat over volhouden, niet over snelheid"] }),
   ]},
-  { week: 14, dates: "1–7 mrt", phase: "Fase 4 · Fit en klaar voor meer", note: "20 minuten steady aan één stuk. Een paar maanden geleden was dat nog een hele klus.", sessions: [
+  { week: 14, dates: "1–7 mrt", phase: "Fase 4 · Fit en klaar voor meer", note: "20 minuten steady aan één stuk, en een lange loop met een sterk einde.", sessions: [
     d1({ zone: "tempo", min: 45, title: "20 min steady aan één stuk", goal: "Laten zien wat je kunt", blocks: ["15 min rustig inlopen", "20 min steady (RPE 5-6), gelijkmatig", "10 min rustig uitlopen"] }),
-    d2({ zone: "lang", min: 70, title: "70 min met steady eind", goal: "Sterk eindigen", blocks: ["60 min rustig", "Laatste 10 min steady (RPE 5-6)", "Drinken mee"] }),
+    d2({ zone: "lang", min: 75, title: "75 min met steady eind", goal: "Sterk eindigen", blocks: ["65 min rustig", "Laatste 10 min steady (RPE 5-6)", "Drinken mee"] }),
   ]},
   { week: 15, dates: "8–14 mrt", phase: "Fase 4 · Fit en klaar voor meer", note: "Iets minder, zodat je fris aan je hertest begint.", sessions: [
-    d1({ zone: "interval", min: 35, title: "6× 1 minuut vlot", goal: "Snel en fris", blocks: ["12 min rustig inlopen", "6× 1 min vlot (RPE 7), met 1 min rustig joggen ertussen", "Rustig uitlopen tot 35 min", "Vergelijk met week 3: voelt het lichter?"] }),
-    d2({ zone: "lang", min: 60, title: "60 min rustig", goal: "Lekker lopen", blocks: ["60 min rustig, RPE 3-4"] }),
+    d1({ zone: "interval", min: 45, title: "6× 2 minuten vlot", goal: "Snel en fris", blocks: ["15 min rustig inlopen", "6× 2 min vlot (RPE 7), met 1,5 min rustig joggen ertussen", "Rustig uitlopen tot 45 min", "Vergelijk met week 5: voelt het lichter?"] }),
+    d2({ zone: "lang", min: 60, title: "Een uur rustig", goal: "Lekker lopen", blocks: ["60 min rustig, RPE 3-4"] }),
   ]},
-  { week: 16, dates: "15–21 mrt", phase: "Fase 4 · Fit en klaar voor meer", finish: true, raceLabel: "🎉 Finale", raceSub: "Hertest en een uur genieten", note: "De laatste week. Eerst je hertest, dan een uur genieten. Kijk eens hoe ver je bent gekomen.", sessions: [
-    d1({ zone: "tempo", kind: "Testloop", min: 35, title: "⏱️ Hertest: 20 minuten", goal: "Hoeveel verder kom je nu?", why: "Precies hetzelfde als in week 8: 20 minuten zo ver als je kunt. Loop hetzelfde rondje als toen. Kom je verder dan in januari? Dan heb je het zwart op wit: je bent fitter geworden.", blocks: [
-      "10 min rustig inlopen met 3 korte versnellingen",
+  { week: 16, dates: "15–21 mrt", phase: "Fase 4 · Fit en klaar voor meer", finish: true, raceLabel: "🎉 Finale", raceSub: "Hertest en lekker genieten", note: "De laatste week. Eerst je hertest, dan genieten. Kijk eens hoe ver je bent gekomen.", sessions: [
+    d1({ zone: "tempo", kind: "Testloop", min: 40, title: "⏱️ Hertest: 20 minuten", goal: "Hoeveel verder kom je nu?", why: "Precies hetzelfde als in week 8: 20 minuten zo ver als je kunt. Loop hetzelfde rondje als toen. Kom je verder dan in januari? Dan heb je het zwart op wit: je bent fitter geworden.", blocks: [
+      "12 min rustig inlopen met 3 korte versnellingen",
       "20 min zo ver als je kunt, gelijkmatig (RPE 7-8)",
       "Zelfde rondje als in week 8",
-      "5 min rustig uitlopen",
+      "8 min rustig uitlopen",
       "Vul bij afstand de kilometers van de 20 minuten in",
     ] }),
-    d2({ zone: "lang", min: 60, title: "🎉 Finale: een uur genieten", goal: "Een uur lopen, puur voor de lol", countdown: "finale", why: "Geen tempo, geen horloge, geen doel. Een uur lopen op je favoriete route, en terugdenken aan die eerste 30 minuten in november. Daarna kijken we samen wat je volgende stap wordt.", blocks: [
-      "60 min rustig op je mooiste route",
+    d2({ zone: "lang", min: 75, title: "🎉 Finale: lekker genieten", goal: "75 minuten lopen, puur voor de lol", countdown: "finale", why: "Geen tempo, geen horloge, geen doel. Lekker lopen op je favoriete route en terugdenken aan die eerste 50 minuten in november. Daarna kijken we samen wat je volgende stap wordt.", blocks: [
+      "75 min rustig op je mooiste route",
       "Horloge mag thuisblijven",
       "Stuur me na afloop even hoe het ging! 🎉",
     ] }),
@@ -236,7 +236,7 @@ const INFO = [
   ]},
   { icon: "🗓️", title: "Zo werkt je week", items: [
     "Je loopt twee keer per week. Welke dagen kies je zelf.",
-    "Training 1 is kort en pittig: versnellingen, vlotte blokjes, heuvels of steady. Training 2 is lekker lang en rustig.",
+    "Training 1 is kort en pittig: vlotte blokken, heuvels of steady. Training 2 is lekker lang en rustig, van 50 naar 85 minuten, met stapjes van 5 minuten.",
     "Laat minstens één dag zitten tussen je twee trainingen.",
     "Mis je er een? Niet inhalen, gewoon verder met de volgende.",
     "Elke vierde week is een rustweek (week 4, 8 en 12). Dan word je sterker.",
@@ -259,7 +259,7 @@ const INFO = [
     "Zo zie je zwart op wit hoeveel fitter je bent geworden. Kom je verder in week 16? Dan krijg je een badge. 😉",
   ]},
   { icon: "🏁", title: "Zin in een race?", items: [
-    "Het hoeft niet, maar het kan altijd. Na dit blok ben je fit genoeg voor een leuke 5 of 10 km.",
+    "Het hoeft niet, maar het kan altijd. Na dit blok ben je klaar voor een snelle 10 km, en met een paar weken extra zelfs een halve marathon.",
     "Een idee: de 10 km van Rotterdam op zondag 11 april 2027. Die valt drie weken na je finale, dat past precies.",
     "Zie je een leuke loop? Zet hem in je planning als oefenwedstrijd en stuur me een berichtje. Dan maak ik je schema er passend voor.",
   ]},
@@ -287,12 +287,12 @@ const INFO = [
 const BADGES = [
   { id: "first",   icon: "👟", name: "Begonnen",          desc: "1 training afgevinkt",          test: (s) => s.done >= 1 },
   { id: "week",    icon: "✅", name: "Week compleet",     desc: "Een hele week afgerond",        test: (s) => s.fullWeeks >= 1 },
-  { id: "uur",     icon: "⏰", name: "Een uur",           desc: "60 minuten in één training",    test: (s) => s.maxTime >= 60 * 60 },
+  { id: "uur",     icon: "⏰", name: "Vijf kwartier",     desc: "75 minuten in één training",    test: (s) => s.maxTime >= 75 * 60 },
   { id: "tijdrit", icon: "⏱️", name: "Getest",            desc: "Je eerste testje gelopen",      test: (s) => s.tijdritDone },
   { id: "streak",  icon: "🔥", name: "Op dreef",          desc: "Reeks van 8 trainingen",        test: (s) => s.streak >= 8 },
   { id: "half",    icon: "⚡", name: "Halverwege",        desc: "50% van je schema",             test: (s) => s.done >= s.total / 2 },
-  { id: "tachtig", icon: "🌟", name: "80 minuten",        desc: "Je langste loop gedaan",        test: (s) => s.maxTime >= 80 * 60 },
-  { id: "km100",   icon: "🚀", name: "100 km",            desc: "100 km totaal gelopen",         test: (s) => s.km >= 100 },
+  { id: "tachtig", icon: "🌟", name: "85 minuten",        desc: "Je langste loop gedaan",        test: (s) => s.maxTime >= 85 * 60 },
+  { id: "km100",   icon: "🚀", name: "200 km",            desc: "200 km totaal gelopen",         test: (s) => s.km >= 200 },
   { id: "beter",   icon: "📈", name: "Fitter geworden",   desc: "Verder gekomen bij je hertest", test: (s) => s.beter },
   { id: "finale",  icon: "🏅", name: "Blok af",           desc: "Je finale gelopen",             test: (s) => s.raceDone },
 ];
