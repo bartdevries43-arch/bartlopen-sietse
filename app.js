@@ -560,7 +560,8 @@ function raceTarget() {
   const vandaag = new Date().setHours(0, 0, 0, 0);
   const datumVan = (w) => {
     const d = w.sessions[w.sessions.length - 1].day;
-    return dateAtDay((w.week - 1) * 7 + (DAY_OFFSET[d] ?? 6)).setHours(0, 0, 0, 0);
+    /* Flexibele dag: het doel kan de hele week, dus pas na zondag is het voorbij. */
+    return dateAtDay((w.week - 1) * 7 + (/^d\d+$/.test(d) ? 6 : (DAY_OFFSET[d] ?? 6))).setHours(0, 0, 0, 0);
   };
   const doelen = PLAN.filter((w) => w.race || w.finish || w.tuneup);
   const gelopen = (w) => {
@@ -608,6 +609,16 @@ function renderCountdown() {
     motto.after(el);
   }
   const { days, name } = raceInfo();
+  /* Flexibele dagen: de training kan elke dag van die week, dus tellen we in weken. */
+  const { rw: doelWeek, rs: doelSessie } = raceTarget();
+  if (/^d\d+$/.test(doelSessie.day) && days >= 0) {
+    const over = doelWeek.week - (Math.floor((Date.now() - schedStartMs()) / (7 * 864e5)) + 1);
+    el.textContent =
+      over <= 0 ? `🔥 deze week: ${name}!` :
+      over === 1 ? `🗓️ volgende week: ${name}` :
+      `🗓️ nog ${over} weken tot je ${name}`;
+    return;
+  }
   const wks = Math.round(days / 7), mon = Math.round(days / 30);
   el.textContent =
     days > 180 ? `🗓️ jouw grote doel: over ~${mon} maanden, ${name}` :
