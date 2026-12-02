@@ -338,14 +338,14 @@
       <div class="gv-s-kop"><span class="gv-s-kicker">Seintje van je coach</span><strong>${titel}</strong></div>
       <p class="gv-s-tekst">${tekst}</p>
       <div class="gv-s-acties">
-        <a class="gv-s-wa" href="https://wa.me/?text=${encodeURIComponent(berichtVoorCoach(sig))}" target="_blank" rel="noopener">💬 Stuur Bart een berichtje</a>
+        ${typeof wieBenIk === "function" && wieBenIk() === "Bart" ? "" : `<a class="gv-s-wa" href="https://wa.me/?text=${encodeURIComponent(berichtVoorCoach(sig))}" target="_blank" rel="noopener">💬 Stuur Bart een berichtje</a>`}
         <button type="button" class="gv-s-ok">Gezien</button>
       </div>`;
   }
 
   /* ----- Beginscherm: "Zo voelde het" ---------------------------------- */
   function renderPaneel() {
-    const anker = byId("consistencyStrip") || document.querySelector(".stats-grid");
+    const anker = byId("wrKaart") || byId("consistencyStrip") || document.querySelector(".stats-grid");
     if (!anker) return;
     let sec = byId("gvPaneel");
     if (!sec) {
@@ -359,6 +359,8 @@
     }
     if (sec.previousElementSibling !== anker) anker.parentNode.insertBefore(sec, anker.nextSibling);
     const lijst = alleSessies().filter((x) => log[x.id] && log[x.id].done && gecheckt(log[x.id])).slice(-8);
+    /* Leeg? Dan neemt de uitleg van het weekrapport het over (één uitlegkaart i.p.v. twee). */
+    sec.classList.toggle("is-leeg-paneel", !lijst.length);
     if (!lijst.length) {
       sec.innerHTML = `
         <h3 class="panel-head">Zo voelde het <span class="panel-sub">nieuw</span></h3>
