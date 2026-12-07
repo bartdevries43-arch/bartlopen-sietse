@@ -1,0 +1,119 @@
+/* ================================================================== *
+ *  Racedag-plan · bartlopen Run Coach (hoort bij racedag.js)
+ * ================================================================== */
+html.rd-open, html.rd-open body { overflow: hidden; }
+
+/* Beginscherm: de laatste 3 weken */
+.rd-thuis {
+  display: flex; align-items: center; gap: 14px; width: 100%; margin: 0 0 14px; padding: 14px 16px; text-align: left; cursor: pointer;
+  border-radius: var(--radius-lg, 22px); color: var(--ink); font: inherit;
+  border: 1px solid color-mix(in srgb, var(--volt) 45%, transparent);
+  background:
+    radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--volt) 22%, transparent), transparent 62%),
+    radial-gradient(90% 120% at 100% 100%, color-mix(in srgb, var(--pastel-blue, var(--volt)) 16%, transparent), transparent 60%),
+    var(--card-2);
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--volt) 18%, transparent);
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform 0.18s var(--spring, ease);
+}
+.rd-thuis:active { transform: scale(0.985); }
+.rd-thuis-ico { flex: none; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 16px; font-size: 1.6rem; background: color-mix(in srgb, var(--volt) 24%, var(--card)); }
+.rd-thuis-tekst { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.rd-thuis-tekst small { color: var(--pastel-blue, var(--volt)); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.rd-thuis-tekst b { font-size: 1.05rem; line-height: 1.25; }
+.rd-thuis-tekst > span { color: var(--muted); font-size: 0.82rem; font-weight: 600; }
+.rd-thuis-pijl { flex: none; font-size: 1.8rem; color: var(--muted); }
+
+/* Kaart in de training */
+.rd-kaart { border: 1px solid color-mix(in srgb, var(--volt) 40%, var(--line)) !important; background: linear-gradient(120deg, color-mix(in srgb, var(--volt) 12%, transparent), transparent 65%), var(--card) !important; }
+.rd-kaart-top { display: flex; gap: 12px; align-items: flex-start; }
+.rd-kaart-ico { flex: none; font-size: 1.6rem; line-height: 1; margin-top: 2px; }
+.rd-kaart h4 { margin: 0 0 2px; }
+.rd-kaart p { margin: 0; color: var(--muted); font-size: 0.86rem; line-height: 1.4; }
+.rd-kaart-knop {
+  width: 100%; margin-top: 12px; padding: 14px; border: 0; border-radius: 14px; cursor: pointer;
+  background: var(--volt); color: var(--volt-ink); font: inherit; font-weight: 800; font-size: 0.98rem;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform 0.15s;
+}
+.rd-kaart-knop:active { transform: scale(0.98); }
+
+/* Het venster */
+.rd-wrap { position: fixed; inset: 0; z-index: 85; display: flex; align-items: flex-end; justify-content: center; }
+.rd-backdrop { position: absolute; inset: 0; background: rgba(6, 4, 12, 0.6); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); animation: rdIn 0.25s ease-out both; }
+.rd-sheet {
+  position: relative; width: min(560px, 100%); max-height: 94vh; max-height: 94dvh; overflow-y: auto; overscroll-behavior: contain;
+  box-sizing: border-box; padding: 10px 18px calc(20px + env(safe-area-inset-bottom));
+  border-radius: 26px 26px 0 0; border: 1px solid var(--line); border-bottom: 0;
+  background:
+    radial-gradient(120% 40% at 0% 0%, color-mix(in srgb, var(--volt) 18%, transparent), transparent 60%),
+    var(--bg-1);
+  box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.5);
+  animation: rdOp 0.42s cubic-bezier(.2,.9,.3,1.12) both;
+}
+.rd-wrap.is-weg .rd-sheet { animation: rdNeer 0.24s ease-in both; }
+.rd-wrap.is-weg .rd-backdrop { animation: rdUit 0.24s ease-in both; }
+.rd-handle { display: block; width: 42px; height: 5px; margin: 0 auto 10px; border-radius: 5px; background: color-mix(in srgb, var(--ink) 25%, transparent); }
+.rd-kop { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; margin-bottom: 12px; }
+.rd-kicker { margin: 0; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--pastel-blue, var(--volt)); }
+.rd-kop h3 { margin: 4px 0 2px; font-size: 1.45rem; line-height: 1.2; letter-spacing: -0.02em; color: var(--ink); }
+.rd-sub { margin: 0; color: var(--muted); font-size: 0.86rem; }
+.rd-sub b { color: var(--ink); }
+.rd-x {
+  flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid var(--line); background: var(--card-2); color: var(--ink); font-size: 1.4rem; line-height: 1;
+}
+
+.rd-blok { margin: 0 0 12px; padding: 14px 16px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
+.rd-blok h4 { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 0 8px; font-size: 1rem; color: var(--ink); }
+.rd-gem { color: var(--pastel-blue, var(--volt)); font-size: 0.9rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.rd-klein { margin: 8px 0 0; color: var(--muted); font-size: 0.8rem; line-height: 1.45; }
+.rd-leeg { margin: 0; color: var(--muted); font-size: 0.88rem; line-height: 1.45; }
+.rd-groot { font-size: 2.4rem; font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.rd-tag { display: inline-block; margin-top: 10px; padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; color: var(--ink); background: var(--card-2); border: 1px solid var(--line); }
+.rd-tag.is-goed { background: color-mix(in srgb, #6fe3c1 22%, var(--card-2)); border-color: color-mix(in srgb, #6fe3c1 55%, transparent); }
+.rd-link { padding: 0; border: 0; background: none; color: var(--pastel-blue, var(--volt)); font: inherit; font-weight: 800; text-decoration: underline; cursor: pointer; }
+.rd-blok > .rd-link { margin-top: 10px; font-size: 0.82rem; }
+
+/* Doeltijd: losse cijfervelden (cijferpad heeft geen dubbele punt) */
+.rd-tijd { display: flex; align-items: flex-start; gap: 6px; }
+.rd-tijd > b { margin-top: 10px; font-size: 1.4rem; color: var(--muted); }
+.rd-veld { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.rd-veld input {
+  width: 72px; height: 52px; box-sizing: border-box; border-radius: 14px; border: 1px solid var(--line); background: var(--card-2);
+  color: var(--ink); font: inherit; font-size: 1.5rem; font-weight: 900; text-align: center; font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+}
+.rd-veld input::-webkit-outer-spin-button, .rd-veld input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.rd-veld input:focus { outline: 2px solid color-mix(in srgb, var(--volt) 70%, transparent); outline-offset: 1px; }
+.rd-veld small { color: var(--muted); font-size: 0.7rem; font-weight: 700; }
+
+/* Tempoplan */
+.rd-keuze { display: flex; gap: 6px; padding: 4px; border-radius: 999px; background: var(--card-2); border: 1px solid var(--line); }
+.rd-keuze button { flex: 1; min-height: 38px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: inherit; font-weight: 800; font-size: 0.88rem; cursor: pointer; }
+.rd-keuze button.is-aan { background: var(--volt); color: var(--volt-ink); }
+.rd-tabel { width: 100%; margin-top: 10px; border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; color: var(--ink); }
+.rd-tabel th { padding: 0 6px 6px; text-align: right; color: var(--muted); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.rd-tabel th:first-child, .rd-tabel td:first-child { text-align: left; }
+.rd-tabel td { padding: 8px 6px; text-align: right; border-top: 1px solid var(--line); font-weight: 700; }
+.rd-tabel td:last-child { color: var(--muted); font-weight: 600; }
+.rd-tabel tr.is-finish td { font-weight: 900; color: var(--ink); }
+
+/* Eten en drinken */
+.rd-eten, .rd-pak { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.rd-eten li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.88rem; line-height: 1.4; color: var(--muted); }
+.rd-eten b { color: var(--ink); }
+.rd-ico { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px; background: var(--card-2); font-size: 1.05rem; }
+
+/* Paklijst */
+.rd-pak label { display: flex; gap: 12px; align-items: center; min-height: 40px; padding: 4px 2px; font-size: 0.92rem; color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.rd-pak input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--volt); }
+.rd-pak input:checked + span { color: var(--muted); text-decoration: line-through; }
+
+.rd-klaar { width: 100%; margin-top: 4px; padding: 15px; }
+
+@keyframes rdIn { from { opacity: 0; } }
+@keyframes rdUit { to { opacity: 0; } }
+@keyframes rdOp { from { transform: translateY(100%); } }
+@keyframes rdNeer { to { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .rd-sheet, .rd-backdrop { animation: none !important; } }
+@media print { .rd-thuis, .rd-wrap, .rd-kaart { display: none !important; } }
+body.print-schema .rd-thuis, body.print-schema .rd-wrap, body.print-schema .rd-kaart { display: none !important; }
