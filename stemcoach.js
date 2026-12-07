@@ -67,6 +67,9 @@
     if (/inlo|in\s*lopen/.test(t)) return "Inlopen";
     if (/uitlo/.test(t)) return "Uitlopen";
     if (/herstel|dribbel/.test(t)) return "Rustig joggen";
+    /* "Lopen" kan ook wandelen betekenen; zeg dus wat je echt doet. */
+    if (/hardlo/.test(t)) return "Hardlopen";
+    if (/jog/.test(t)) return "Joggen";
     return "Rustig lopen";
   }
   const schoon = (t) => t.replace(/\(.*?\)/g, "").split(/[,;]|\smet\s/)[0].trim();
@@ -166,7 +169,12 @@
     if (st.tot) return `tot ${st.tot.replace("km", "kilometer").replace("min", "minuten")}`;
     return "";
   }
-  const zegTempo = (p) => p ? ` Op ${p.replace(/(\d):(\d\d)/g, (_, a, b) => `${a} ${b === "00" ? "uur" : b}`).replace("–", " tot ").replace(/uur/g, "").trim()} per kilometer.` : "";
+  const zegKlok = (x) => x.replace(/(\d+):(\d\d)/, (_, a, b) => (b === "00" ? a : `${a} ${b}`));
+  const zegTempo = (p) => {
+    if (!p) return "";
+    const [a, b] = p.split("–");
+    return b ? ` Tussen ${zegKlok(a)} en ${zegKlok(b)} per kilometer.` : ` Op ${zegKlok(a)} per kilometer.`;
+  };
 
   /* ----- Geluid: stem, piepjes, trillen ------------------------------ */
   const INST_KEY = "bartlopen.stemcoach";
@@ -197,14 +205,31 @@
   const tril = (p) => { try { navigator.vibrate && navigator.vibrate(p); } catch {} };
 
   let stemNl = null;
-  function zoekStem() {
+  /* Mooiste stem eerst: verbeterde/premium/natuurlijke stemmen, dan Google, dan de rest. */
+  function stemScore(v) {
+    let p = /^nl[-_]NL/i.test(v.lang) ? 20 : 8;
+    if (/premium|enhanced|verbeterd|natural|neural|online/i.test(v.name)) p += 50;
+    if (/google/i.test(v.name)) p += 30;
+    if (/claire|fenna|colette|maarten|lotte/i.test(v.name)) p += 10;
+    if (v.localService) p += 2;
+    return p;
+  }
+  function nlStemmen() {
     try {
-      const v = speechSynthesis.getVoices();
-      stemNl = v.find((x) => /^nl[-_]NL/i.test(x.lang) && x.localService) || v.find((x) => /^nl[-_]NL/i.test(x.lang)) || v.find((x) => /^nl/i.test(x.lang)) || null;
-    } catch { stemNl = null; }
+      return speechSynthesis.getVoices().filter((x) => /^nl/i.test(x.lang)).sort((a, b) => stemScore(b) - stemScore(a));
+    } catch { return []; }
+  }
+  function zoekStem() {
+    const v = nlStemmen();
+    stemNl = v.find((x) => x.voiceURI === inst.stemId) || v[0] || null;
     return stemNl;
   }
-  if ("speechSynthesis" in window) { zoekStem(); try { speechSynthesis.addEventListener("voiceschanged", zoekStem); } catch {} }
+  const stemLabel = (v) => `${v.name.replace(/\s*\((?:Nederlands|Dutch)[^)]*\)/i, "")}${/^nl[-_]BE/i.test(v.lang) ? " · Vlaams" : ""}`;
+  const isIos = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if ("speechSynthesis" in window) {
+    zoekStem();
+    try { speechSynthesis.addEventListener("voiceschanged", () => { zoekStem(); if (S && S.fase === "voor") teken(); }); } catch {}
+  }
   function zeg(tekst, wachtrij = false) {
     if (!inst.stem || !("speechSynthesis" in window) || !tekst) return;
     try {
@@ -212,7 +237,7 @@
       if (!stemNl) return;
       if (!wachtrij) speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(tekst);
-      u.voice = stemNl; u.lang = stemNl.lang; u.rate = 1.03; u.pitch = 1;
+      u.voice = stemNl; u.lang = stemNl.lang; u.rate = 0.96; u.pitch = 1;
       speechSynthesis.speak(u);
     } catch {}
   }
@@ -232,19 +257,21 @@
   const totaal = () => ((S.eindTijd ?? S.pauzeVanaf ?? nu()) - S.totaalStart - S.totaalPauze) / 1000;
   const stap = () => S.stappen[S.idx];
 
-  function aankondiging(st, i) {
-    const volgende = S.stappen[i + 1];
+  /* Kort en duidelijk: eerst wat je doet, dan hoe lang. Wat je al weet, zeggen we niet nog eens. */
+  function aankondiging(st) {
+    const duur = zegDuur(st);
     let t = "";
     if (st.pauze) {
-      const nog = st.van - st.blok;
-      t = `${st.naam}, ${zegDuur(st) || "rustig terug"}.${nog === 1 ? " Daarna het laatste blok." : ""}`;
+      /* Eerste pauze met duur, daarna alleen nog het woord. */
+      t = st.blok === 1 && duur ? `${st.naam}, ${duur}.` : `${st.naam}.`;
     } else if (st.van) {
-      t = `${st.blok === st.van ? "Laatste blok!" : `Blok ${st.blok} van ${st.van}.`} ${st.naam}, ${zegDuur(st)}.${zegTempo(st.tempo)}`;
+      if (st.blok === 1) t = `Blok 1 van ${st.van}. ${st.naam}, ${duur}.${zegTempo(st.tempo)}`;
+      else if (st.blok === st.van) t = `Laatste blok. ${st.naam}.`;
+      else t = `Blok ${st.blok}. ${st.naam}.`;
     } else {
-      t = `${st.naam}${zegDuur(st) ? `, ${zegDuur(st)}` : ""}.${zegTempo(st.tempo)}`;
+      t = `${st.naam}${duur ? `, ${duur}` : ""}.${zegTempo(st.tempo)}`;
     }
-    if (st.handmatig) t += st.m ? " Houd de klaar-knop vast als je er bent." : " Houd de klaar-knop vast als je zover bent.";
-    if (!volgende && !st.pauze && st.sec) t += " Dit is de laatste.";
+    if (st.handmatig && !S.knopUitgelegd && !(st.pauze && st.blok > 1)) { S.knopUitgelegd = true; t += " Houd Klaar vast als je er bent."; }
     return t;
   }
 
@@ -254,7 +281,7 @@
     if (i >= S.stappen.length) return klaar();
     if (!stil) {
       wisselPiep(); tril([90, 60, 90]);
-      setTimeout(() => S && S.idx === i && zeg(aankondiging(stap(), i)), 450);
+      setTimeout(() => S && S.idx === i && zeg(aankondiging(stap())), 450);
     }
     teken();
   }
@@ -281,7 +308,7 @@
         const rest = st.sec - verstreken() / 1000;
         const sec = Math.ceil(rest);
         if (sec <= 3 && sec >= 1 && !S.flags["p" + sec]) { S.flags["p" + sec] = 1; piep(880, 0.11); }
-        if (st.sec >= 240 && rest <= st.sec / 2 && !S.flags.half) { S.flags.half = 1; zeg("Halverwege. Lekker bezig."); }
+        if (st.sec >= 600 && rest <= st.sec / 2 && !S.flags.half) { S.flags.half = 1; zeg("Halverwege."); }
         if (st.sec >= 300 && rest <= 60 && rest > 50 && !S.flags.min) { S.flags.min = 1; zeg("Nog één minuut."); }
       }
     }
@@ -294,7 +321,7 @@
     clearInterval(tik); tik = null;
     piep(1047, 0.15); setTimeout(() => piep(1319, 0.15), 170); setTimeout(() => piep(1568, 0.4, 0.32), 340);
     tril([120, 80, 120, 80, 240]);
-    zeg("Klaar! Super gedaan. Vergeet niet af te vinken.");
+    zeg("Klaar. Goed gedaan!");
     schermVrij();
     teken();
   }
@@ -335,7 +362,7 @@
   function start() {
     geluidAan();
     /* iOS: stem en geluid moeten in de tik zelf beginnen. */
-    zeg("Klaar voor de start.");
+    zeg("Daar gaan we.");
     schermAan();
     S.fase = "aftel";
     teken();
@@ -354,7 +381,7 @@
   function pauzeWissel() {
     if (!S || S.fase !== "loop") return;
     if (S.pauzeVanaf == null) { S.pauzeVanaf = nu(); zeg("Pauze."); piep(523, 0.2); }
-    else { const d = nu() - S.pauzeVanaf; S.stapStart += d; S.totaalPauze += d; S.pauzeVanaf = null; geluidAan(); zeg("We gaan weer verder."); }
+    else { const d = nu() - S.pauzeVanaf; S.stapStart += d; S.totaalPauze += d; S.pauzeVanaf = null; geluidAan(); zeg("Verder."); }
     teken();
   }
   function afvinken() {
@@ -382,6 +409,7 @@
       else if (a === "volgende" || a === "klaar") volgende();
       else if (a === "stop") { if (S && S.fase === "loop") { S.eindTijd = nu(); clearInterval(tik); tik = null; S.fase = "klaar"; S.gestopt = true; try { speechSynthesis.cancel(); } catch {} schermVrij(); teken(); } }
       else if (a === "afvinken") afvinken();
+      else if (a === "proef") { geluidAan(); zeg("Blok 1 van 6. Hardlopen, 2 minuten."); }
       else if (a === "stem" || a === "piep") { inst[a] = !inst[a]; bewaarInst(); if (a === "stem" && inst.stem) { geluidAan(); zeg("De stem staat aan."); } if (a === "piep" && inst.piep) { geluidAan(); wisselPiep(); } teken(); }
     };
     const stopHoud = () => { if (houd) { clearTimeout(houd.t); houd.k.classList.remove("is-houden"); houd = null; } };
@@ -393,6 +421,11 @@
       houd = { k, t: setTimeout(() => { k.classList.remove("is-houden"); houd = null; tril(40); actie(k); }, +k.dataset.houd || 550) };
     });
     ["pointerup", "pointercancel", "pointerleave"].forEach((t) => el.addEventListener(t, stopHoud));
+    el.addEventListener("change", (ev) => {
+      if (!ev.target.matches("[data-stemkeuze]")) return;
+      inst.stemId = ev.target.value; bewaarInst(); zoekStem();
+      geluidAan(); zeg("Hoi! Zo klink ik.");
+    });
     el.addEventListener("contextmenu", (ev) => { if (ev.target.closest("[data-houd]")) ev.preventDefault(); });
     el.addEventListener("click", (ev) => {
       const k = ev.target.closest("[data-st]");
@@ -444,6 +477,16 @@
             <button type="button" class="st-keuze ${inst.stem ? "is-aan" : ""}" data-st="stem" aria-pressed="${inst.stem}">🗣️ Stem</button>
             <button type="button" class="st-keuze ${inst.piep ? "is-aan" : ""}" data-st="piep" aria-pressed="${inst.piep}">🔔 Piepjes</button>
           </div>
+          ${inst.stem && stemNl ? (() => {
+            const lijst = nlStemmen();
+            return `<div class="st-stem">
+              ${lijst.length > 1
+                ? `<label class="st-stem-kies"><span>Stem</span><select data-stemkeuze>${lijst.map((v) => `<option value="${esc(v.voiceURI)}"${v === stemNl ? " selected" : ""}>${esc(stemLabel(v))}</option>`).join("")}</select></label>`
+                : `<span class="st-stem-kies"><span>Stem</span><b>${esc(stemLabel(stemNl))}</b></span>`}
+              <button type="button" class="st-proef" data-st="proef">▶ Luister</button>
+            </div>
+            ${isIos && !lijst.some((v) => /premium|enhanced|verbeterd/i.test(v.name)) ? `<p class="st-tip st-tip-stem">Mooiere stem? Op je iPhone: Instellingen › Toegankelijkheid › Gesproken materiaal › Stemmen › Nederlands. Download daar Claire of Xander (verbeterd).</p>` : ""}`;
+          })() : ""}
           <p class="st-tip">${geenStem ? "Geen Nederlandse stem gevonden op dit toestel, je hoort de piepjes. " : ""}Geluid aan en niet op stil. Je scherm blijft aan; tijdens het lopen houd je een knop even vast.</p>
           <button type="button" class="st-start" data-st="start">Start</button>
         </div>`;

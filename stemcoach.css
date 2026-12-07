@@ -80,6 +80,27 @@ html.st-open, html.st-open body { overflow: hidden; }
 }
 .st-keuze.is-aan { background: color-mix(in srgb, var(--volt) 20%, var(--card-2)); border-color: color-mix(in srgb, var(--volt) 55%, transparent); color: var(--ink); }
 .st-tip { margin: 0; font-size: 0.82rem; line-height: 1.45; color: var(--muted); }
+.st-stem { display: flex; gap: 8px; align-items: stretch; }
+.st-stem-kies {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 6px 0 16px;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--card-2); color: var(--ink); font-size: 0.9rem;
+}
+.st-stem-kies > span { flex: none; color: var(--muted); font-weight: 800; }
+.st-stem-kies b { font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-stem-kies select {
+  flex: 1; min-width: 0; height: 42px; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 800;
+  -webkit-appearance: none; appearance: none; text-overflow: ellipsis; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 14px) 52%, calc(100% - 9px) 52%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 26px;
+}
+.st-stem-kies select option { color: #111; }
+.st-proef {
+  flex: none; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--volt) 55%, transparent);
+  background: color-mix(in srgb, var(--volt) 20%, var(--card-2)); color: var(--ink); font-weight: 800; font-size: 0.9rem;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.st-proef:active { transform: scale(0.97); }
+.st-tip-stem { margin-top: -6px; }
 .st-start {
   margin-top: auto; min-height: 60px; border: 0; border-radius: 999px; background: var(--volt); color: var(--volt-ink);
   font-size: 1.2rem; font-weight: 900; box-shadow: 0 8px 18px color-mix(in srgb, var(--volt) 30%, transparent);
