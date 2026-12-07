@@ -1,5 +1,5 @@
 /* Eenvoudige offline-cache voor Run Coach. Verhoog CACHE bij elke update. */
-const CACHE = "runcoach-sietse-v12-schoenen-ct-ct2-ct3-ct4-flex-r3";
+const CACHE = "runcoach-sietse-v12-schoenen-ct-ct2-ct3-ct4-flex-r4";
 const ASSETS = [
   "./",
   "./index.html",
@@ -11,6 +11,8 @@ const ASSETS = [
   "./weekrapport.js?v=wr1",
   "./stemcoach.css?v=sc1",
   "./stemcoach.js?v=sc1",
+  "./deelkaart.css?v=dk1",
+  "./deelkaart.js?v=dk1",
   "./coach.jpg",
   "./coach-logo.png",
   "./icon-192.png",
