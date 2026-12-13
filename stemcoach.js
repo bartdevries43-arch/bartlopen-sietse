@@ -473,7 +473,7 @@
         <div class="st-top"><span class="st-kicker">🎧 Stemcoach</span><button type="button" class="st-x" data-st="sluit" aria-label="Sluiten">×</button></div>
         <div class="st-voor">
           <h2>${esc(s.title)}</h2>
-          <p class="st-meta">±${Math.round(totSchat / 60)} min · ${S.stappen.filter((x) => !x.pauze && x.van).length} blokken</p>
+          <p class="st-meta">±${Math.round(totSchat / 60)} min · ${((n) => n ? `${n} blokken` : `${S.stappen.filter((x) => !x.van && x.soort !== "wandel").length} loopstukken`)(S.stappen.filter((x) => !x.pauze && x.van).length)}</p>
           ${segmenten(S.stappen, -1)}
           <ol class="st-lijst">${groepen(S.stappen).map((g) => g.reeks
             ? `<li><span class="st-dot s-${g.st.soort}"></span><span><b>${g.st.van}× ${esc(kortDuur(g.st))} ${esc(g.st.naam.toLowerCase())}</b>${g.st.tempo ? ` <small>${esc(g.st.tempo)} /km</small>` : ""}${g.p ? `<br><small>met ${esc(kortDuur(g.p))} ${esc(g.p.naam.toLowerCase())} ertussen</small>` : ""}</span></li>`
