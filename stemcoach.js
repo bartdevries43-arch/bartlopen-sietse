@@ -37,13 +37,15 @@
     const xs = p.split("–").map((x) => { const [a, b] = x.split(":"); return +a * 60 + +b; });
     return xs.reduce((a, b) => a + b, 0) / xs.length;
   };
-  const HARD = /vlot|stevig|snel|(?<![a-z])tempo|marathontempo|wedstrijdtempo|doeltempo|racetempo|omhoog|gevoel\b|steady|versnel|sprint/;
+  const HARD = /zo ver als je kunt|tijdrit|vlot|stevig|snel|(?<![a-z])tempo|marathontempo|wedstrijdtempo|doeltempo|racetempo|omhoog|gevoel\b|steady|versnel|sprint/;
   /* tempoTelt: bij een reeks ("6× 1 km op 5:00/km") is een tempo hard; bij een duurloop met tempo niet. */
   function soortVan(desc, tempoTelt) {
     const t = desc.toLowerCase();
     const zonderWandel = t.replace(/\w*wandel\w*/g, "");
     if (/wandel/.test(t) && !/jog|hardlo|lopen|loop/.test(zonderWandel)) return "wandel";
-    if (/inlo|in\s*lopen|uitlo/.test(t) && !/versnel/.test(t)) return "loop";
+    /* "12 min inlopen met 3 korte versnellingen" is inlopen; de versnellingen komen erachteraan. */
+    const kern = t.split(/\smet\s/)[0];
+    if (/inlo|in\s*lopen|uitlo/.test(kern) && !/versnel/.test(kern)) return "loop";
     if (HARD.test(t.replace(/rustig\w*/g, ""))) return "hard";
     if (tempoTelt && tempoVan(t) && !/rustig|herstel|langzamer|makkelijk/.test(t)) return "hard";
     return "loop";
@@ -56,6 +58,7 @@
     if (/versnel/.test(t)) return "Versnellen";
     if (/omhoog|heuvel|brug/.test(t)) return "Heuvel op";
     if (soort === "hard") {
+      if (/zo ver als je kunt|tijdrit/.test(t)) return "Tijdrit";
       if (/stevig/.test(t)) return "Stevig";
       if (/marathontempo/.test(t)) return "Marathontempo";
       if (/wedstrijdtempo|doeltempo|racegevoel|racetempo/.test(t)) return "Wedstrijdtempo";
@@ -136,7 +139,9 @@
     items.forEach((it, i) => {
       if (it.losPauze) { const vorige = items.slice(0, i).reverse().find((x) => x.reeks); if (vorige && !vorige.pauze) vorige.pauze = it.losPauze; }
     });
-    if (!items.some((x) => x.reeks)) return null;
+    /* Zonder reeks alleen als er minstens twee getimede loopstukken zijn (piramide, 12 + 6 min). */
+    const losseLoop = items.filter((x) => x.enkel && x.enkel.soort !== "wandel" && x.enkel.sec).length;
+    if (!items.some((x) => x.reeks) && losseLoop < 2) return null;
     const stappen = [];
     items.forEach((it) => {
       if (it.enkel) stappen.push({ ...it.enkel });
